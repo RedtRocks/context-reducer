@@ -1,0 +1,14 @@
+{
+  "name": "context-reducer",
+  "version": "0.1.0",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "context-reducer": {
+      "command": "node",
+      "args": ["${extensionPath}${/}dist${/}bin${/}mcp-server.js"],
+      "env": {
+        "REPO_ROOT": "${workspacePath}"
+      }
+    }
+  }
+}

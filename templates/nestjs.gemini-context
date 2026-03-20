@@ -1,0 +1,98 @@
+# .gemini-context — NestJS monorepo template
+# Drop this file at the repo root and run: gemini --reduce --reduce-verbose
+version: 1
+
+budget:
+  tokens: 28000
+  maxOutwardDepth: 1
+  maxTotalFiles: 80
+
+domains:
+  - name: core-module
+    description: "Core application module (bootstrap, global providers)"
+    entryPatterns:
+      - "src/app.module.ts"
+      - "src/main.ts"
+      - "src/core/**/*.ts"
+    excludePatterns:
+      - "**/*.spec.ts"
+      - "**/*.e2e-spec.ts"
+    alwaysInclude:
+      - "src/app.module.ts"
+      - "src/main.ts"
+
+  - name: auth
+    description: "Authentication and authorization module"
+    entryPatterns:
+      - "src/auth/**/*.ts"
+    excludePatterns:
+      - "**/*.spec.ts"
+      - "**/*.e2e-spec.ts"
+    alwaysInclude: []
+
+  - name: users
+    description: "Users module (controller, service, entities)"
+    entryPatterns:
+      - "src/users/**/*.ts"
+    excludePatterns:
+      - "**/*.spec.ts"
+    alwaysInclude: []
+
+  - name: common
+    description: "Shared decorators, guards, interceptors, pipes, and DTOs"
+    entryPatterns:
+      - "src/common/**/*.ts"
+    excludePatterns:
+      - "**/*.spec.ts"
+    alwaysInclude: []
+
+  - name: database
+    description: "Database entities, migrations, and TypeORM/Prisma configuration"
+    entryPatterns:
+      - "src/database/**/*.ts"
+      - "src/**/*.entity.ts"
+      - "src/**/*.schema.ts"
+      - "prisma/**/*.ts"
+    excludePatterns:
+      - "**/*.spec.ts"
+    alwaysInclude: []
+
+  - name: config
+    description: "Configuration module and environment validation"
+    entryPatterns:
+      - "src/config/**/*.ts"
+    excludePatterns:
+      - "**/*.spec.ts"
+    alwaysInclude: []
+
+  - name: microservices
+    description: "Microservice transport layers and event patterns"
+    entryPatterns:
+      - "src/microservices/**/*.ts"
+      - "apps/*/src/**/*.ts"
+    excludePatterns:
+      - "**/*.spec.ts"
+      - "**/*.e2e-spec.ts"
+    alwaysInclude: []
+
+autoScope:
+  - pattern: "src/auth/**"
+    domain: auth
+  - pattern: "src/users/**"
+    domain: users
+  - pattern: "src/common/**"
+    domain: common
+  - pattern: "src/database/**"
+    domain: database
+  - pattern: "src/**/*.entity.ts"
+    domain: database
+  - pattern: "src/**/*.schema.ts"
+    domain: database
+  - pattern: "src/config/**"
+    domain: config
+  - pattern: "src/microservices/**"
+    domain: microservices
+  - pattern: "apps/**"
+    domain: microservices
+  - pattern: "src/**"
+    domain: core-module

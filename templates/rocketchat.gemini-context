@@ -1,0 +1,79 @@
+# .gemini-context — Rocket.Chat monorepo template
+# Drop this file at the repo root and run: gemini --reduce --reduce-verbose
+version: 1
+
+budget:
+  tokens: 28000
+  maxOutwardDepth: 1
+  maxTotalFiles: 80
+
+domains:
+  - name: server-core
+    description: "Core server REST API and services"
+    entryPatterns:
+      - "apps/meteor/server/**/*.ts"
+      - "apps/meteor/server/**/*.tsx"
+    excludePatterns:
+      - "**/*.test.ts"
+      - "**/*.spec.ts"
+      - "**/__tests__/**"
+      - "**/mocks/**"
+      - "**/fixtures/**"
+    alwaysInclude:
+      - "apps/meteor/server/startup/index.ts"
+      - "apps/meteor/server/services/index.ts"
+
+  - name: client-ui
+    description: "React client-side components and hooks"
+    entryPatterns:
+      - "apps/meteor/client/**/*.ts"
+      - "apps/meteor/client/**/*.tsx"
+    excludePatterns:
+      - "**/*.test.ts"
+      - "**/*.test.tsx"
+      - "**/*.stories.tsx"
+      - "**/*.stories.ts"
+      - "**/__tests__/**"
+    alwaysInclude: []
+
+  - name: fuselage-ui
+    description: "Shared UI component library"
+    entryPatterns:
+      - "packages/fuselage/**/*.ts"
+      - "packages/fuselage/**/*.tsx"
+    excludePatterns:
+      - "**/*.test.ts"
+      - "**/*.test.tsx"
+      - "**/*.stories.tsx"
+      - "**/dist/**"
+    alwaysInclude: []
+
+  - name: rest-api
+    description: "REST API endpoint handlers"
+    entryPatterns:
+      - "apps/meteor/server/api/**/*.ts"
+    excludePatterns:
+      - "**/*.test.ts"
+    alwaysInclude: []
+
+  - name: livechat
+    description: "Omnichannel / Livechat subsystem"
+    entryPatterns:
+      - "apps/meteor/server/services/livechat/**/*.ts"
+      - "apps/meteor/client/views/omnichannel/**/*.tsx"
+    excludePatterns:
+      - "**/*.test.ts"
+      - "**/*.test.tsx"
+    alwaysInclude: []
+
+autoScope:
+  - pattern: "apps/meteor/server/api/**"
+    domain: rest-api
+  - pattern: "apps/meteor/server/services/livechat/**"
+    domain: livechat
+  - pattern: "apps/meteor/client/**"
+    domain: client-ui
+  - pattern: "packages/fuselage/**"
+    domain: fuselage-ui
+  - pattern: "apps/meteor/server/**"
+    domain: server-core

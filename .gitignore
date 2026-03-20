@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Cache directories
+.gemini-cache/
+.cache/
+.pytest_cache/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Test coverage
+coverage/
+.coverage
+.nyc_output/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Temporary files
+*.log
+.tmp/
+tmp/

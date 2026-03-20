@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "BeforeModel": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "context-reducer",
+            "command": "node ${extensionPath}${/}dist${/}bin${/}hook.js",
+            "env": {
+              "REPO_ROOT": "${workspacePath}"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "@google/gemini-cli-context-reducer",
+  "version": "0.1.0",
+  "description": "Domain-specific context reduction for gemini-cli — enables free-tier usage on massive monorepos",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/google-gemini/gemini-cli.git"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "gemini-context-mcp": "./dist/bin/mcp-server.js"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build_package.js",
+    "lint": "eslint . --ext .ts,.tsx",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:quality": "vitest run tests/task-quality-eval.test.ts",
+    "test:ci": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "bench": "vitest bench",
+    "start:mcp": "node dist/bin/mcp-server.js"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "templates"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "better-sqlite3": "^9.0.0",
+    "js-yaml": "^4.1.0",
+    "micromatch": "^4.0.8"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/micromatch": "^4.0.9",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.3",
+    "vitest": "^3.1.1"
+  },
+  "optionalDependencies": {
+    "@xenova/transformers": "^2.17.0"
+  },
+  "peerDependencies": {
+    "@google/gemini-cli-core": "*",
+    "@google/genai": "*"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

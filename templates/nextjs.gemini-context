@@ -1,0 +1,97 @@
+# .gemini-context — Next.js app template
+# Drop this file at the repo root and run: gemini --reduce --reduce-verbose
+version: 1
+
+budget:
+  tokens: 28000
+  maxOutwardDepth: 1
+  maxTotalFiles: 60
+
+domains:
+  - name: app-router
+    description: "Next.js App Router pages, layouts, and server components"
+    entryPatterns:
+      - "app/**/*.ts"
+      - "app/**/*.tsx"
+    excludePatterns:
+      - "**/*.test.ts"
+      - "**/*.test.tsx"
+      - "**/*.spec.ts"
+      - "**/*.spec.tsx"
+      - "**/__tests__/**"
+      - "**/node_modules/**"
+    alwaysInclude:
+      - "app/layout.tsx"
+
+  - name: api-routes
+    description: "Next.js Route Handlers (app/api/**)"
+    entryPatterns:
+      - "app/api/**/*.ts"
+    excludePatterns:
+      - "**/*.test.ts"
+    alwaysInclude: []
+
+  - name: components
+    description: "Shared React components"
+    entryPatterns:
+      - "components/**/*.ts"
+      - "components/**/*.tsx"
+      - "src/components/**/*.ts"
+      - "src/components/**/*.tsx"
+    excludePatterns:
+      - "**/*.test.tsx"
+      - "**/*.stories.tsx"
+      - "**/*.stories.ts"
+    alwaysInclude: []
+
+  - name: lib
+    description: "Utility functions, helpers, and shared logic"
+    entryPatterns:
+      - "lib/**/*.ts"
+      - "src/lib/**/*.ts"
+      - "utils/**/*.ts"
+      - "src/utils/**/*.ts"
+    excludePatterns:
+      - "**/*.test.ts"
+    alwaysInclude: []
+
+  - name: server-actions
+    description: "Next.js Server Actions"
+    entryPatterns:
+      - "app/**/actions.ts"
+      - "app/**/actions/*.ts"
+      - "src/actions/**/*.ts"
+    excludePatterns:
+      - "**/*.test.ts"
+    alwaysInclude: []
+
+  - name: hooks
+    description: "Custom React hooks"
+    entryPatterns:
+      - "hooks/**/*.ts"
+      - "src/hooks/**/*.ts"
+    excludePatterns:
+      - "**/*.test.ts"
+    alwaysInclude: []
+
+autoScope:
+  - pattern: "app/api/**"
+    domain: api-routes
+  - pattern: "app/**/actions.ts"
+    domain: server-actions
+  - pattern: "app/**"
+    domain: app-router
+  - pattern: "components/**"
+    domain: components
+  - pattern: "src/components/**"
+    domain: components
+  - pattern: "hooks/**"
+    domain: hooks
+  - pattern: "src/hooks/**"
+    domain: hooks
+  - pattern: "lib/**"
+    domain: lib
+  - pattern: "src/lib/**"
+    domain: lib
+  - pattern: "utils/**"
+    domain: lib

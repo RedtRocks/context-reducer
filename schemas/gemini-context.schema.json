@@ -1,0 +1,134 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/google-gemini/gemini-cli/packages/context-reducer/schemas/gemini-context.schema.json",
+  "title": "GeminiContext",
+  "description": "Configuration schema for .gemini-context files used by gemini-cli's context-reducer package",
+  "type": "object",
+  "required": ["version"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Schema version. Must be 1."
+    },
+    "budget": {
+      "type": "object",
+      "description": "Token budget and traversal limits",
+      "additionalProperties": false,
+      "properties": {
+        "tokens": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 2000000,
+          "default": 28000,
+          "description": "Maximum tokens to send to the model (across all in-scope files)"
+        },
+        "maxOutwardDepth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "default": 1,
+          "description": "Maximum BFS depth when traversing outward (files the seed imports). 0 = seed only, 1 = seed + direct imports."
+        },
+        "maxTotalFiles": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500,
+          "default": 80,
+          "description": "Hard cap on total files considered in-scope (included + stubbed)"
+        }
+      }
+    },
+    "domains": {
+      "type": "array",
+      "description": "Named domain definitions that group related files",
+      "items": {
+        "$ref": "#/$defs/domain"
+      },
+      "minItems": 0
+    },
+    "autoScope": {
+      "type": "array",
+      "description": "Rules for automatically detecting the active domain based on entry file paths",
+      "items": {
+        "$ref": "#/$defs/autoScopeRule"
+      },
+      "minItems": 0
+    }
+  },
+  "$defs": {
+    "domain": {
+      "type": "object",
+      "description": "A named domain grouping related source files",
+      "required": ["name", "entryPatterns"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unique domain identifier (used in autoScope rules and CLI --reduce-domain flag)"
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of what this domain covers"
+        },
+        "entryPatterns": {
+          "type": "array",
+          "description": "Glob patterns (relative to repo root) matching entry-point files for this domain. Files matching these patterns will be considered for BFS traversal when this domain is active.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "excludePatterns": {
+          "type": "array",
+          "description": "Glob patterns for files to exclude from this domain's scope, even if they match entryPatterns",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "default": []
+        },
+        "alwaysInclude": {
+          "type": "array",
+          "description": "File paths (relative to repo root) that must always appear in context when this domain is active, regardless of BFS traversal or budget. These files receive at minimum stub treatment (never omitted).",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "default": []
+        }
+      }
+    },
+    "autoScopeRule": {
+      "type": "object",
+      "description": "A rule that maps a file glob pattern to a domain and/or depth override for automatic scope detection",
+      "required": ["pattern"],
+      "additionalProperties": false,
+      "anyOf": [
+        { "required": ["domain"] },
+        { "required": ["depth"] }
+      ],
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A micromatch-compatible glob pattern. When an entry file matches this pattern, the specified domain is activated."
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The domain name to activate when the entry file matches the pattern. Must correspond to a name in the domains array."
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Optional maxOutwardDepth override to apply when this rule matches."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+version: "1.0"
+budget: 28000
+maxOutwardDepth: 1
+maxTotalFiles: 100
+
+domains:
+  - name: user-auth
+    entryPatterns:
+      - "src/auth/**/*.ts"
+      - "src/api/user.controller.ts"
+    excludePatterns:
+      - "**/*.test.ts"
+      - "**/*.spec.ts"
+    alwaysInclude:
+      - "src/models/user.model.ts"
+
+  - name: product
+    entryPatterns:
+      - "src/api/product.controller.ts"
+      - "src/models/product.model.ts"
+    excludePatterns:
+      - "**/*.test.ts"
+
+autoScope:
+  - pattern: "src/auth/**/*.ts"
+    depth: 0
+  - pattern: "src/api/user.controller.ts"
+    depth: 0
